@@ -1,65 +1,98 @@
-import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
+    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 className="text-3xl sm:text-5xl font-bold leading-tight">
+            Find trusted workers for{" "}
+            <span className="text-yellow-400">home services</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-white/70 mt-4 text-lg">
+            User login → approved workers list → chat. Worker dashboard → profile
+            + paid ranking. Admin → approve workers. Wallet + referral system
+            included in roadmap.
           </p>
+
+          <div className="flex flex-wrap gap-3 mt-6">
+            <Link
+              href="/auth/signup"
+              className="px-5 py-3 rounded-xl bg-yellow-500 text-gray-900 font-semibold hover:bg-yellow-400 transition"
+            >
+              Get Started
+            </Link>
+
+            <Link
+              href="/auth/login"
+              className="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 transition"
+            >
+              Login
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div className="font-semibold">Admin Approval</div>
+              <div className="text-sm text-white/60 mt-1">
+                Only approved workers are visible.
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div className="font-semibold">Wallet System</div>
+              <div className="text-sm text-white/60 mt-1">
+                Balance + wallet history (credit/debit).
+              </div>
+            </div>
+            <div className="p-4 rounded-xl bg-white/5 border border-white/10">
+              <div className="font-semibold">Paid Ranking</div>
+              <div className="text-sm text-white/60 mt-1">
+                Workers can pay to boost visibility.
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="relative">
+          <div className="absolute -inset-6 blur-3xl bg-yellow-500/10 rounded-full" />
+          <div className="relative rounded-2xl border border-white/10 bg-white/5 p-6">
+            <div className="text-sm text-white/70">Demo Flow</div>
+            <div className="mt-4 space-y-3 text-sm">
+              <div className="p-3 rounded-xl bg-gray-900/60 border border-white/10">
+                1) User Signup/Login
+              </div>
+              <div className="p-3 rounded-xl bg-gray-900/60 border border-white/10">
+                2) See Active Workers (Approved only)
+              </div>
+              <div className="p-3 rounded-xl bg-gray-900/60 border border-white/10">
+                3) Chat with Worker
+              </div>
+              <div className="p-3 rounded-xl bg-gray-900/60 border border-white/10">
+                4) Worker uses Wallet → Paid Ranking
+              </div>
+              <div className="p-3 rounded-xl bg-gray-900/60 border border-white/10">
+                5) Referral Bonus → Wallet History
+              </div>
+            </div>
+
+            <div className="mt-6 flex gap-3">
+              <Link
+                href="/auth/signup"
+                className="flex-1 text-center px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition"
+              >
+                Signup
+              </Link>
+              <Link
+                href="/auth/login"
+                className="flex-1 text-center px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 transition"
+              >
+                Login
+              </Link>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+      </div>
+    </section>
   );
 }
